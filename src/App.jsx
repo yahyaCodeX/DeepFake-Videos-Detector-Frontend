@@ -28,7 +28,7 @@ const App = () => {
         formData.append("video", uploadedFile);
 
         try {
-            const response = await fetch("http://localhost:8080/api/v1/detector/scan", {
+            const response = await fetch("https://panicky-vincenzo-endorsed.ngrok-free.dev/api/v1/detector/scan", {
                 method: "POST",
                 body: formData,
             });
