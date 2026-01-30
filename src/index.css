@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Explicitly scan your project files */
+@source "../src/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  --color-accent: #7c3aed;
+  --color-deep: #0a0a0c;
+  --color-glass: rgba(255, 255, 255, 0.03);
+
+  --animate-scan: scan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  @keyframes scan {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+}
+
+/* Force dark theme on the whole site */
+@layer base {
+  body {
+    @apply bg-deep text-white;
+    margin: 0;
+    font-family: sans-serif;
+  }
+}
+
+@utility glass-card {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
